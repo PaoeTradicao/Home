@@ -777,6 +777,8 @@ function enviarWpp(){
   if (pagamento === "Dinheiro" && troco) msg += ` (troco p/ ${troco})`;
   if (obs) msg += `\n*Obs:* ${obs}`;
 
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "pedido_whatsapp_delivery" });
   window.open("https://wa.me/" + WPP + "?text=" + encodeURIComponent(msg), "_blank");
   fecharModal();
   setTimeout(() => abrir("sucesso-overlay"), 800);
