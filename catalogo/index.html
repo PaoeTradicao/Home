@@ -1675,6 +1675,8 @@ $("p-enviar").addEventListener("click", e => {
   msg += aConfirmar ? "*Total:* A ser confirmado pela equipe\n\n" : `*Total:* ${fmt(totalEstimado())}\n\n`;
   const [y, m, d] = data.split("-");
   msg += `*Cliente:* ${nome}\n*Tel:* ${fone}\n*Retirada na loja:* ${d}/${m}/${y} às ${hora}`;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "pedido_whatsapp_catalogo" });
   window.open("https://wa.me/" + WPP + "?text=" + encodeURIComponent(msg), "_blank");
   // limpa o pedido para nao enviar em dobro e mostra a confirmacao
   pedido = []; atualizarBarra(false);
