@@ -840,6 +840,8 @@ function enviarWpp(){
   if (pagamento === "Dinheiro" && troco) msg += ` (troco p/ ${troco})`;
   if (obs) msg += `\n*Obs:* ${obs}`;
 
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "pedido_whatsapp_kitfesta" });
   window.open("https://wa.me/" + WPP + "?text=" + encodeURIComponent(msg), "_blank");
   fecharModal();
   setTimeout(() => { $("sucesso-overlay").classList.add("aberto"); }, 800);
